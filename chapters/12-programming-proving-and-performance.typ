@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "8. Programming, Proving, and Performance", is-chapter: true)
 
 This chapter is about programming. Programs need to compute the correct result, but they also need to do so efficiently. To write efficient functional programs, it's important to know both how to use data structures appropriately and how to think about the time and space needed to run a program.
@@ -9,4 +9,4 @@ Rewriting programs to make them faster often results in code that is more diffic
 
 Combining proofs and programming allows programs to be both safe and efficient. Proofs allow elision of run-time bounds checks, they render many tests unnecessary, and they provide an extremely high level of confidence in a program without introducing any runtime performance overhead. However, proving theorems about programs can be time consuming and expensive, so other tools are often more economical.
 
-Interactive theorem proving is a deep topic. This chapter provides only a taste, oriented towards the proofs that come up in practice while programming in Lean. Most interesting theorems are not closely related to programming. Please refer to #link("/chapters/13-next-steps.typ")[Next Steps] for a list of resources for learning more. Just as when learning programming, however, there's no substitute for hands-on experience when learning to write proofs—it's time to get started!
+Interactive theorem proving is a deep topic. This chapter provides only a taste, oriented towards the proofs that come up in practice while programming in Lean. Most interesting theorems are not closely related to programming. Please refer to #cross-link("/chapters/13-next-steps.typ")[Next Steps] for a list of resources for learning more. Just as when learning programming, however, there's no substitute for hands-on experience when learning to write proofs—it's time to get started!

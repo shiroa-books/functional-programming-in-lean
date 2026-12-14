@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "3.3. Controlling Instance Search")
 
 #metadata(none) <out-params>
@@ -19,7 +19,7 @@ These functions allow natural numbers to be added to positive numbers, but they 
 
 == Heterogeneous Overloadings <heterogeneous-operators>
 
-As mentioned in the section on #link("/chapters/06-type-classes/01-positive-numbers.typ")[overloaded addition], Lean provides a type class called `HAdd` for overloading addition heterogeneously. The `HAdd` class takes three type parameters: the two argument types and the return type. Instances of `HAdd Nat Pos Pos` and `HAdd Pos Nat Pos` allow ordinary addition notation to be used to mix the types:
+As mentioned in the section on #cross-link("/chapters/06-type-classes/01-positive-numbers.typ")[overloaded addition], Lean provides a type class called `HAdd` for overloading addition heterogeneously. The `HAdd` class takes three type parameters: the two argument types and the return type. Instances of `HAdd Nat Pos Pos` and `HAdd Pos Nat Pos` allow ordinary addition notation to be used to mix the types:
 
 ```lean
 instance : HAdd Nat Pos Pos where
@@ -85,7 +85,7 @@ Hint: Adding type annotations and supplying implicit arguments to functions can 
 
 The message indicates that this happens because there is a metavariable in the type, and Lean has no way to solve it.
 
-As discussed in #link("/chapters/03-getting-to-know/06-polymorphism.typ")[the initial description of polymorphism], metavariables represent unknown parts of a program that could not be inferred. When an expression is written following `#eval`, Lean attempts to determine its type automatically. In this case, it could not. Because the third type parameter for `HPlus` was unknown, Lean couldn't carry out type class instance search, but instance search is the only way that Lean could determine the expression's type. That is, the `HPlus Pos Nat Pos` instance can only apply if the expression should have type `Pos`, but there's nothing in the program other than the instance itself to indicate that it should have this type.
+As discussed in #cross-link("/chapters/03-getting-to-know/06-polymorphism.typ")[the initial description of polymorphism], metavariables represent unknown parts of a program that could not be inferred. When an expression is written following `#eval`, Lean attempts to determine its type automatically. In this case, it could not. Because the third type parameter for `HPlus` was unknown, Lean couldn't carry out type class instance search, but instance search is the only way that Lean could determine the expression's type. That is, the `HPlus Pos Nat Pos` instance can only apply if the expression should have type `Pos`, but there's nothing in the program other than the instance itself to indicate that it should have this type.
 
 One solution to the problem is to ensure that all three types are available by adding a type annotation to the whole expression:
 

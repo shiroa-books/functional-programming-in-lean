@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "2.1. Running a Program")
 
 #metadata(none) <running-a-program>
@@ -21,7 +21,7 @@ The program displays `Hello, world!` and exits.
 
 When Lean is invoked with the `--run` option, it invokes the program's `main` definition. In programs that do not take command-line arguments, `main` should have type `IO Unit`. This means that `main` is not a function, because there are no arrows (`→`) in its type. Instead of being a function that has side effects, `main` consists of a description of effects to be carried out.
 
-As discussed in #link("/chapters/03-getting-to-know/06-polymorphism.typ")[the preceding chapter], `Unit` is the simplest inductive type. It has a single constructor called `unit` that takes no arguments. Languages in the C tradition have a notion of a `void` function that does not return any value at all. In Lean, all functions take an argument and return a value, and the lack of interesting arguments or return values can be signaled by using the `Unit` type instead. If `Bool` represents a single bit of information, `Unit` represents zero bits of information.
+As discussed in #cross-link("/chapters/03-getting-to-know/06-polymorphism.typ")[the preceding chapter], `Unit` is the simplest inductive type. It has a single constructor called `unit` that takes no arguments. Languages in the C tradition have a notion of a `void` function that does not return any value at all. In Lean, all functions take an argument and return a value, and the lack of interesting arguments or return values can be signaled by using the `Unit` type instead. If `Bool` represents a single bit of information, `Unit` represents zero bits of information.
 
 `IO α` is the type of a program that, when executed, will either throw an exception or return a value of type `α`. During execution, this program may have side effects. These programs are referred to as `IO` _actions_. Lean distinguishes between _evaluation_ of expressions, which strictly adheres to the mathematical model of substitution of values for variables and reduction of sub-expressions without side effects, and _execution_ of `IO` actions, which rely on an external system to interact with the world. `IO.println` is a function from strings to `IO` actions that, when executed, write the given string to standard output. Because this action doesn't read any interesting information from the environment in the process of emitting the string, `IO.println` has type `String → IO Unit`. If it did return something interesting, then that would be indicated by the `IO` action having a type other than `Unit`.
 
@@ -108,4 +108,4 @@ Finally, the last line in the program is:
 stdout.putStrLn s!"Hello, {name}!"
 ```
 
-It uses #link("/chapters/03-getting-to-know/08-getting-to-know-conveniences.typ")[string interpolation] to insert the provided name into a greeting string, writing the result to `stdout`.
+It uses #cross-link("/chapters/03-getting-to-know/08-getting-to-know-conveniences.typ")[string interpolation] to insert the provided name into a greeting string, writing the result to `stdout`.

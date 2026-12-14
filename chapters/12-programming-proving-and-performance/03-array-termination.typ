@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "8.3. Arrays and Termination")
 
 #metadata(none) <array-termination>
@@ -7,14 +7,14 @@ To write efficient code, it is important to select appropriate data structures. 
 
 Arrays, however, have two drawbacks relative to lists:
 
-+ Arrays are accessed through indexing, rather than by pattern matching, which imposes #link("/chapters/05-props-proofs-indexing.typ")[proof obligations] in order to maintain safety.
++ Arrays are accessed through indexing, rather than by pattern matching, which imposes #cross-link("/chapters/05-props-proofs-indexing.typ")[proof obligations] in order to maintain safety.
 + A loop that processes an entire array from left to right is a tail-recursive function, but it does not have an argument that decreases on each call.
 
 Making effective use of arrays requires knowing how to prove to Lean that an array index is in bounds, and how to prove that an array index that approaches the size of the array also causes the program to terminate. Both of these are expressed using an inequality proposition, rather than propositional equality.
 
 == Inequality <inequality>
 
-Because different types have different notions of ordering, inequality is governed by two type classes, called `LE` and `LT`. The table in the section on #link("/chapters/06-type-classes/05-standard-classes.typ")[standard type classes] describes how these classes relate to the syntax:
+Because different types have different notions of ordering, inequality is governed by two type classes, called `LE` and `LT`. The table in the section on #cross-link("/chapters/06-type-classes/05-standard-classes.typ")[standard type classes] describes how these classes relate to the syntax:
 
 #table(
   columns: 3,
@@ -86,7 +86,7 @@ inductive IsThree : Nat → Prop where
   | isThree : IsThree 3
 ```
 
-The mechanism used here is just like #link("/chapters/10-dependent-types/03-typed-queries.typ")[indexed families such as `HasCol`], except the resulting type is a proposition that can be proved rather than data that can be used.
+The mechanism used here is just like #cross-link("/chapters/10-dependent-types/03-typed-queries.typ")[indexed families such as `HasCol`], except the resulting type is a proposition that can be proved rather than data that can be used.
 
 Using this predicate, it is possible to prove that three is indeed three:
 
@@ -183,7 +183,7 @@ theorem three_plus_two_five : IsThree n → IsFive (n + 2) := by
   | isThree => constructor
 ```
 
-The standard false proposition `False` has no constructors, making it impossible to provide direct evidence for. The only way to provide evidence for `False` is if an assumption is itself impossible, similarly to how `nomatch` can be used to mark code that the type system can see is unreachable. As described in #link("/chapters/05-props-proofs-indexing/03-connectives.typ")[the initial Interlude on proofs], the negation `Not A` is short for `A → False`. `Not A` can also be written `¬A`.
+The standard false proposition `False` has no constructors, making it impossible to provide direct evidence for. The only way to provide evidence for `False` is if an assumption is itself impossible, similarly to how `nomatch` can be used to mark code that the type system can see is unreachable. As described in #cross-link("/chapters/05-props-proofs-indexing/03-connectives.typ")[the initial Interlude on proofs], the negation `Not A` is short for `A → False`. `Not A` can also be written `¬A`.
 
 It is not the case that four is three:
 

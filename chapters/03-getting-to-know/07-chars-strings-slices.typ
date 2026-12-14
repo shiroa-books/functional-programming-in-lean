@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "1.7. Characters, Strings, and Slices")
 
 #metadata(none) <chars-strings-slices>
@@ -29,7 +29,7 @@ A character can be added to the end of a string using `String.push`:
 ```
 ]
 
-This function can also be called using the #link("/chapters/03-getting-to-know/04-structures.typ")[dot notation] that is used with structure accessors:
+This function can also be called using the #cross-link("/chapters/03-getting-to-know/04-structures.typ")[dot notation] that is used with structure accessors:
 
 ```lean
 #eval "Hello".push '!'
@@ -47,7 +47,7 @@ Strings are represented by their UTF-8 encoding as an array of bytes paired with
 
 To allow string-processing code to be written from small, composable pieces, many string operations return _string slices_, which are regions of some other string. String slices have the type `String.Slice`. A slice contains a reference to a string along with the start and end positions of the slice, and multiple slices can share the same string. Operations such as dropping prefixes of strings return slices rather than allocating new strings, and large parts of the string API are also implemented for slices.
 
-Operations that return slices include `String.trimAscii`, which returns a slice that drops leading and trailing space, tab, newline, and carriage return characters from a string; `String.drop` and `String.dropEnd`, which drop the specified number of characters from the start or end of a string; and `String.dropWhile` and `String.dropEndWhile`, which respectively remove all the characters that match a pattern from the beginning or end of a string. The patterns used to search in strings are distinct from those used for #link("/chapters/03-getting-to-know/05-datatypes-and-patterns.typ")[pattern matching]; in the string API, they are function arguments that specify characters or specific substrings to match. The string slice API includes all the slice-producing string functions as well, which makes it possible to write string manipulations as a series of incremental steps without risking intermediate string copying.
+Operations that return slices include `String.trimAscii`, which returns a slice that drops leading and trailing space, tab, newline, and carriage return characters from a string; `String.drop` and `String.dropEnd`, which drop the specified number of characters from the start or end of a string; and `String.dropWhile` and `String.dropEndWhile`, which respectively remove all the characters that match a pattern from the beginning or end of a string. The patterns used to search in strings are distinct from those used for #cross-link("/chapters/03-getting-to-know/05-datatypes-and-patterns.typ")[pattern matching]; in the string API, they are function arguments that specify characters or specific substrings to match. The string slice API includes all the slice-producing string functions as well, which makes it possible to write string manipulations as a series of incremental steps without risking intermediate string copying.
 
 This code removes characters from the beginning and end of a string without allocating an intermediate string:
 
@@ -119,7 +119,7 @@ The pattern may also be a function that returns `true` or `false`. Characters ar
 
 == Messages You May Meet <string-messages-you-may-meet>
 
-The overloaded string-matching functions are implemented using features that are explained later in the book, namely #link("/chapters/06-type-classes.typ")[type classes] and #link("/chapters/10-dependent-types.typ")[dependent types]. There are two error messages in particular that are useful to learn to read before learning about those features of Lean.
+The overloaded string-matching functions are implemented using features that are explained later in the book, namely #cross-link("/chapters/06-type-classes.typ")[type classes] and #cross-link("/chapters/10-dependent-types.typ")[dependent types]. There are two error messages in particular that are useful to learn to read before learning about those features of Lean.
 
 Calling the functions without a pattern results in an error:
 

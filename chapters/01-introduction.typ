@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "Introduction", is-chapter: true)
 
 Lean is an interactive theorem prover based on dependent type theory. Originally developed at Microsoft Research, development now takes place at the #link("https://lean-fro.org")[Lean FRO]. Dependent type theory unites the worlds of programs and proofs; thus, Lean is also a programming language. Lean takes its dual nature seriously, and it is designed to be suitable for use as a general-purpose programming language—Lean is even implemented in itself. This book is about writing programs in Lean.

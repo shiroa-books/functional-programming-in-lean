@@ -122,3 +122,4 @@
 #import "/templates/page.typ": project
 #import "/templates/helpers.typ": lean-output, example-file, callout
 #let book-page = project
+#let cross-link = cross-link

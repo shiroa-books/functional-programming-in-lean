@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "1.5. Datatypes and Patterns")
 
 #metadata(none) <datatypes-and-patterns>
@@ -310,4 +310,4 @@ h✝ : ¬n < k
 ```
 ]
 
-This message means that `div` requires a manual proof of termination. This topic is explored in #link("/chapters/12-programming-proving-and-performance/04-more-inequalities.typ")[the final chapter].
+This message means that `div` requires a manual proof of termination. This topic is explored in #cross-link("/chapters/12-programming-proving-and-performance/04-more-inequalities.typ")[the final chapter].

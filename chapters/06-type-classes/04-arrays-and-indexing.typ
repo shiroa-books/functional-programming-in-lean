@@ -1,7 +1,7 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "3.4. Arrays and Indexing")
 
-The #link("/chapters/05-props-proofs-indexing.typ")[Interlude] describes how to use indexing notation in order to look up entries in a list by their position. This syntax is also governed by a type class, and it can be used for a variety of different types.
+The #cross-link("/chapters/05-props-proofs-indexing.typ")[Interlude] describes how to use indexing notation in order to look up entries in a list by their position. This syntax is also governed by a type class, and it can be used for a variety of different types.
 
 == Arrays <array-indexing>
 

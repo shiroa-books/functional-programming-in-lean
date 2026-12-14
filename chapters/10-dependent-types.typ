@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "7. Programming with Dependent Types", is-chapter: true)
 
 #metadata(none) <dependent-types>
@@ -18,11 +18,11 @@ def natOrStringThree (b : Bool) : if b then Nat else String :=
 
 Further examples of dependent types include:
 
-- #link("/chapters/03-getting-to-know/06-polymorphism.typ")[The introductory section on polymorphism] contains `posOrNegThree`, in which the function's return type depends on the value of the argument.
-- #link("/chapters/06-type-classes/01-positive-numbers.typ")[The `OfNat` type class] depends on the specific natural number literal being used.
-- #link("/chapters/08-functors-applicative-functors-and-monads/02-applicative.typ")[The `CheckedInput` structure] used in the example of validators depends on the year in which validation occurred.
-- #link("/chapters/08-functors-applicative-functors-and-monads/02-applicative.typ")[Subtypes] contain propositions that refer to particular values.
-- Essentially all interesting propositions, including those that determine the validity of #link("/chapters/05-props-proofs-indexing.typ")[array indexing notation], are types that contain values and are thus dependent types.
+- #cross-link("/chapters/03-getting-to-know/06-polymorphism.typ")[The introductory section on polymorphism] contains `posOrNegThree`, in which the function's return type depends on the value of the argument.
+- #cross-link("/chapters/06-type-classes/01-positive-numbers.typ")[The `OfNat` type class] depends on the specific natural number literal being used.
+- #cross-link("/chapters/08-functors-applicative-functors-and-monads/02-applicative.typ")[The `CheckedInput` structure] used in the example of validators depends on the year in which validation occurred.
+- #cross-link("/chapters/08-functors-applicative-functors-and-monads/02-applicative.typ")[Subtypes] contain propositions that refer to particular values.
+- Essentially all interesting propositions, including those that determine the validity of #cross-link("/chapters/05-props-proofs-indexing.typ")[array indexing notation], are types that contain values and are thus dependent types.
 
 Dependent types vastly increase the power of a type system. The flexibility of return types that branch on argument values enables programs to be written that cannot easily be given types in other type systems. At the same time, dependent types allow a type signature to restrict which values may be returned from a function, enabling strong invariants to be enforced at compile time.
 

@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "5.3. The Applicative Contract")
 
 #metadata(none) <applicative-laws>
@@ -83,7 +83,7 @@ def seq [Monad m] (f : m (α → β)) (x : Unit → m α) : m β := do
 
 Once again, checking that the `Monad` contract implies the `Applicative` contract will allow this to be used as a default definition for `seq` if `Monad` extends `Applicative`.
 
-The rest of this section consists of an argument that this implementation of `seq` based on `bind` in fact satisfies the `Applicative` contract. One of the beautiful things about functional programming is that this kind of argument can be worked out on a piece of paper with a pencil, using the kinds of evaluation rules from #link("/chapters/03-getting-to-know/01-evaluating.typ")[the initial section on evaluating expressions]. Thinking about the meanings of the operations while reading these arguments can sometimes help with understanding.
+The rest of this section consists of an argument that this implementation of `seq` based on `bind` in fact satisfies the `Applicative` contract. One of the beautiful things about functional programming is that this kind of argument can be worked out on a piece of paper with a pencil, using the kinds of evaluation rules from #cross-link("/chapters/03-getting-to-know/01-evaluating.typ")[the initial section on evaluating expressions]. Thinking about the meanings of the operations while reading these arguments can sometimes help with understanding.
 
 Replacing `do`-notation with explicit uses of `>>=` makes it easier to apply the `Monad` rules:
 

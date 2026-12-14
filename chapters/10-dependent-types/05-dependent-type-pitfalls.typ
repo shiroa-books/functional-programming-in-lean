@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "7.5. Pitfalls of Programming with Dependent Types")
 
 #metadata(none) <dependent-type-pitfalls>
@@ -289,7 +289,7 @@ but is expected to have type
 ```
 ]
 
-Addition is getting _stuck_ on the variables. Getting it unstuck requires #link("/chapters/06-type-classes/05-standard-classes.typ")[propositional equality].
+Addition is getting _stuck_ on the variables. Getting it unstuck requires #cross-link("/chapters/06-type-classes/05-standard-classes.typ")[propositional equality].
 
 == Propositional Equality <propositional-equality>
 
@@ -297,7 +297,7 @@ Propositional equality is the mathematical statement that two expressions are eq
 
 The reason why definitional equality is so limited is to enable it to be checked by an algorithm. Propositional equality is much richer, but the computer cannot in general check whether two expressions are propositionally equal, though it can verify that a purported proof is in fact a proof. The split between definitional and propositional equality represents a division of labor between humans and machines: the most boring equalities are checked automatically as part of definitional equality, freeing the human mind to work on the interesting problems available in propositional equality. Similarly, definitional equality is invoked automatically by the type checker, while propositional equality must be specifically appealed to.
 
-In #link("/chapters/05-props-proofs-indexing.typ")[Propositions, Proofs, and Indexing], some equality statements are proved using `decide`. All of these equality statements are ones in which the propositional equality is in fact already a definitional equality. Typically, statements of propositional equality are proved by first getting them into a form where they are either definitional or close enough to existing proved equalities, and then using tools like `decide` or `simp` to take care of the simplified cases. The `simp` tactic is quite powerful: behind the scenes, it uses a number of fast, automated tools to construct a proof. A simpler tactic called `rfl` specifically uses definitional equality to prove propositional equality. The name `rfl` is short for _reflexivity_, which is the property of equality that states that everything equals itself.
+In #cross-link("/chapters/05-props-proofs-indexing.typ")[Propositions, Proofs, and Indexing], some equality statements are proved using `decide`. All of these equality statements are ones in which the propositional equality is in fact already a definitional equality. Typically, statements of propositional equality are proved by first getting them into a form where they are either definitional or close enough to existing proved equalities, and then using tools like `decide` or `simp` to take care of the simplified cases. The `simp` tactic is quite powerful: behind the scenes, it uses a number of fast, automated tools to construct a proof. A simpler tactic called `rfl` specifically uses definitional equality to prove propositional equality. The name `rfl` is short for _reflexivity_, which is the property of equality that states that everything equals itself.
 
 Unsticking `appendR` requires a proof that `k = Nat.plusR 0 k`, which is not a definitional equality because `plusR` is stuck on the variable in its second argument. To get it to compute, the `k` must become a concrete constructor. This is a job for pattern matching.
 

@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "Induction on Other Datatypes")
 
 #metadata(none) <induction-other-types>
@@ -19,7 +19,7 @@ def BinTree.count : BinTree α → Nat
     1 + l.count + r.count
 ```
 
-#link("/chapters/07-monads/06-monads-conveniences.typ")[Mirroring a tree] does not change the number of branches in it. This can be proven using induction on trees. The first step is to state the theorem and invoke `induction`:
+#cross-link("/chapters/07-monads/06-monads-conveniences.typ")[Mirroring a tree] does not change the number of branches in it. This can be proven using induction on trees. The first step is to state the theorem and invoke `induction`:
 
 ```lean
 theorem BinTree.mirror_count (t : BinTree α) :

@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "4.2. The Monad Type Class")
 
 #metadata(none) <monad-type-class>
@@ -128,7 +128,7 @@ def mapM [Monad m] (f : α → m β) : List α → m (List β)
 
 The return type of the function argument `f` determines which `Monad` instance will be used. In other words, `mapM` can be used for functions that produce logs, for functions that can fail, or for functions that use mutable state. Because `f`'s type determines the available effects, they can be tightly controlled by API designers.
 
-As described in #link("/chapters/07-monads/01-monad-api-examples.typ")[this chapter's introduction], `State σ α` represents programs that make use of a mutable variable of type `σ` and return a value of type `α`. These programs are actually functions from a starting state to a pair of a value and a final state. The `Monad` class requires that its parameter expect a single type argument—that is, it should be a `Type → Type`. This means that the instance for `State` should mention the state type `σ`, which becomes a parameter to the instance:
+As described in #cross-link("/chapters/07-monads/01-monad-api-examples.typ")[this chapter's introduction], `State σ α` represents programs that make use of a mutable variable of type `σ` and return a value of type `α`. These programs are actually functions from a starting state to a pair of a value and a final state. The `Monad` class requires that its parameter expect a single type argument—that is, it should be a `Type → Type`. This means that the instance for `State` should mention the state type `σ`, which becomes a parameter to the instance:
 
 ```lean
 instance : Monad (State σ) where
@@ -160,7 +160,7 @@ Using `mapM` with `increment` results in a program that computes the sum of the 
 ```
 ]
 
-A #link("/chapters/07-monads/01-monad-api-examples.typ")[logging effect] can be represented using `WithLog`. Just like `State`, its `Monad` instance is polymorphic with respect to the type of the logged data:
+A #cross-link("/chapters/07-monads/01-monad-api-examples.typ")[logging effect] can be represented using `WithLog`. Just like `State`, its `Monad` instance is polymorphic with respect to the type of the logged data:
 
 ```lean
 instance : Monad (WithLog logged) where

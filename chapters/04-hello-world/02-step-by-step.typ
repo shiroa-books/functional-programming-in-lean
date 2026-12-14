@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "2.2. Step By Step")
 
 #metadata(none) <step-by-step>
@@ -41,7 +41,7 @@ let name := input.dropEndWhile Char.isWhitespace
 stdout.putStrLn s!"Hello, {name}!"
 ```
 
-The first statement in the block, `stdout.putStrLn "How would you like to be addressed?"`, consists of an expression. To execute an expression, it is first evaluated. In this case, `IO.FS.Stream.putStrLn` has type `IO.FS.Stream → String → IO Unit`. This means that it is a function that accepts a stream and a string, returning an `IO` action. The expression uses #link("/chapters/03-getting-to-know/04-structures.typ")[accessor notation] for a function call. This function is applied to two arguments: the standard output stream and a string. The value of the expression is an `IO` action that will write the string and a newline character to the output stream. Having found this value, the next step is to execute it, which causes the string and newline to actually be written to `stdout`. Statements that consist only of expressions do not introduce any new variables.
+The first statement in the block, `stdout.putStrLn "How would you like to be addressed?"`, consists of an expression. To execute an expression, it is first evaluated. In this case, `IO.FS.Stream.putStrLn` has type `IO.FS.Stream → String → IO Unit`. This means that it is a function that accepts a stream and a string, returning an `IO` action. The expression uses #cross-link("/chapters/03-getting-to-know/04-structures.typ")[accessor notation] for a function call. This function is applied to two arguments: the standard output stream and a string. The value of the expression is an `IO` action that will write the string and a newline character to the output stream. Having found this value, the next step is to execute it, which causes the string and newline to actually be written to `stdout`. Statements that consist only of expressions do not introduce any new variables.
 
 The next statement in the block is `let input ← stdin.getLine`. `IO.FS.Stream.getLine` has type `IO.FS.Stream → IO String`, which means that it is a function from a stream to an `IO` action that will return a string. Once again, this is an example of accessor notation. This `IO` action is executed, and the program waits until the user has typed a complete line of input. Assume the user writes “`David`”. The resulting line (`"David\n"`) is associated with `input`, where the escape sequence `\n` denotes the newline character.
 
@@ -50,7 +50,7 @@ let name := input.dropEndWhile Char.isWhitespace
 stdout.putStrLn s!"Hello, {name}!"
 ```
 
-The next line, `let name := input.dropEndWhile Char.isWhitespace`, is a `let` statement. Unlike the other `let` statements in this program, it uses `:=` instead of `←`. This means that the expression will be evaluated, but the resulting value need not be an `IO` action and will not be executed. In this case, `String.dropEndWhile` takes a string and a #link("/chapters/03-getting-to-know/07-chars-strings-slices.typ")[pattern] and returns a string slice from which all substrings at the end of the string that match the pattern have been removed. For example,
+The next line, `let name := input.dropEndWhile Char.isWhitespace`, is a `let` statement. Unlike the other `let` statements in this program, it uses `:=` instead of `←`. This means that the expression will be evaluated, but the resulting value need not be an `IO` action and will not be executed. In this case, `String.dropEndWhile` takes a string and a #cross-link("/chapters/03-getting-to-know/07-chars-strings-slices.typ")[pattern] and returns a string slice from which all substrings at the end of the string that match the pattern have been removed. For example,
 
 ```lean
 #eval "Hello!!!".dropEndWhile (· == '!')

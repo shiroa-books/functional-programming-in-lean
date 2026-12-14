@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "8.2. Proving Equivalence")
 
 #metadata(none) <proving-tail-rec-equiv>

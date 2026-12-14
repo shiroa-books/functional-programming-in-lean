@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "3.2. Type Classes and Polymorphism")
 
 #metadata(none) <tc-polymorphism>
@@ -92,7 +92,7 @@ The Lean standard library includes this function, where it is called `List.sum`.
 
 Specifications of required instances in square brackets are called _instance implicits_. Behind the scenes, every type class defines a structure that has a field for each overloaded operation. Instances are values of that structure type, with each field containing an implementation. At a call site, Lean is responsible for finding an instance value to pass for each instance implicit argument. The most important difference between ordinary implicit arguments and instance implicits is the strategy that Lean uses to find an argument value. In the case of ordinary implicit arguments, Lean uses a technique called _unification_ to find a single unique argument value that would allow the program to pass the type checker. This process relies only on the specific types involved in the function's definition and the call site. For instance implicits, Lean instead consults a built-in table of instance values.
 
-Just as the `OfNat` instance for `Pos` took a natural number `n` as an automatic implicit argument, instances may also take instance implicit arguments themselves. The #link("/chapters/03-getting-to-know/06-polymorphism.typ")[section on polymorphism] presented a polymorphic point type:
+Just as the `OfNat` instance for `Pos` took a natural number `n` as an automatic implicit argument, instances may also take instance implicit arguments themselves. The #cross-link("/chapters/03-getting-to-know/06-polymorphism.typ")[section on polymorphism] presented a polymorphic point type:
 
 ```lean
 structure PPoint (α : Type) where
@@ -131,7 +131,7 @@ In the case of `OfNat.ofNat`, however, the particular `Nat` literal to be decode
 
 === Even Number Literals
 
-Write an instance of `OfNat` for the even number datatype from the #link("/chapters/06-type-classes/01-positive-numbers.typ")[previous section's exercises] that uses recursive instance search.
+Write an instance of `OfNat` for the even number datatype from the #cross-link("/chapters/06-type-classes/01-positive-numbers.typ")[previous section's exercises] that uses recursive instance search.
 
 === Recursive Instance Search Depth
 

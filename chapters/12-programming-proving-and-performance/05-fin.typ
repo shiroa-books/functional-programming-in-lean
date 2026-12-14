@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "8.5. Bounded Numbers")
 
 #metadata(none) <fin>
@@ -17,7 +17,7 @@ Lean includes instances of `ToString` and `OfNat` that allow `Fin` values to be 
 
 Instead of failing when the provided number is larger than the bound, the `OfNat` instance for `Fin` returns a value modulo the bound. This means that `#eval (45 : Fin 10)` results in `5` rather than a compile-time error.
 
-In a return type, a `Fin` returned as a found index makes its connection to the data structure in which it was found more clear. The `Array.find` in the #link("/chapters/12-programming-proving-and-performance/03-array-termination.typ")[previous section] returns an index that the caller cannot immediately use to perform lookups into the array, because the information about its validity has been lost. A more specific type results in a value that can be used without making the program significantly more complicated:
+In a return type, a `Fin` returned as a found index makes its connection to the data structure in which it was found more clear. The `Array.find` in the #cross-link("/chapters/12-programming-proving-and-performance/03-array-termination.typ")[previous section] returns an index that the caller cannot immediately use to perform lookups into the array, because the information about its validity has been lost. A more specific type results in a value that can be used without making the program significantly more complicated:
 
 ```lean
 def findHelper (arr : Array α) (p : α → Bool) (i : Nat) :

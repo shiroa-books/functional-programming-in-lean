@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "5.2. Applicative Functors")
 
 #metadata(none) <applicative>
@@ -154,9 +154,9 @@ structure Subtype {α : Type} (p : α → Prop) where
   property : p val
 ```
 
-This structure has two type parameters: an implicit parameter that is the type of data `α`, and an explicit parameter `p` that is a predicate over `α`. A _predicate_ is a logical statement with a variable in it that can be replaced with a value to yield an actual statement, like the #link("/chapters/06-type-classes/04-arrays-and-indexing.typ")[parameter to `GetElem`] that describes what it means for an index to be in bounds for a lookup. In the case of `Subtype`, the predicate slices out some subset of the values of `α` for which the predicate holds. The structure's two fields are, respectively, a value from `α` and evidence that the value satisfies the predicate `p`. Lean has special syntax for `Subtype`. If `p` has type `α → Prop`, then the type `Subtype p` can also be written `{x : α // p x}`, or even `{x // p x}` when the type `α` can be inferred automatically.
+This structure has two type parameters: an implicit parameter that is the type of data `α`, and an explicit parameter `p` that is a predicate over `α`. A _predicate_ is a logical statement with a variable in it that can be replaced with a value to yield an actual statement, like the #cross-link("/chapters/06-type-classes/04-arrays-and-indexing.typ")[parameter to `GetElem`] that describes what it means for an index to be in bounds for a lookup. In the case of `Subtype`, the predicate slices out some subset of the values of `α` for which the predicate holds. The structure's two fields are, respectively, a value from `α` and evidence that the value satisfies the predicate `p`. Lean has special syntax for `Subtype`. If `p` has type `α → Prop`, then the type `Subtype p` can also be written `{x : α // p x}`, or even `{x // p x}` when the type `α` can be inferred automatically.
 
-#link("/chapters/06-type-classes/01-positive-numbers.typ")[Representing positive numbers as inductive types] is clear and easy to program with. However, it has a key disadvantage. While `Nat` and `Int` have the structure of ordinary inductive types from the perspective of Lean programs, the compiler treats them specially and uses fast arbitrary-precision number libraries to implement them. This is not the case for additional user-defined types. However, a subtype of `Nat` that restricts it to non-zero numbers allows the new type to use the efficient representation while still ruling out zero at compile time:
+#cross-link("/chapters/06-type-classes/01-positive-numbers.typ")[Representing positive numbers as inductive types] is clear and easy to program with. However, it has a key disadvantage. While `Nat` and `Int` have the structure of ordinary inductive types from the perspective of Lean programs, the compiler treats them specially and uses fast arbitrary-precision number libraries to implement them. This is not the case for additional user-defined types. However, a subtype of `Nat` that restricts it to non-zero numbers allows the new type to use the efficient representation while still ruling out zero at compile time:
 
 ```lean
 def FastPos : Type := {x : Nat // x > 0}
@@ -179,7 +179,7 @@ Here, `simp` is needed because `decide` requires concrete values, but the propos
 
 Subtypes are a two-edged sword. They allow efficient representation of validation rules, but they transfer the burden of maintaining these rules to the users of the library, who have to _prove_ that they are not violating important invariants. Generally, it's a good idea to use them internally to a library, providing an API to users that automatically ensures that all invariants are satisfied, with any necessary proofs being internal to the library.
 
-Checking whether a value of type `α` is in the subtype `{x : α // p x}` usually requires that the proposition `p x` be decidable. The #link("/chapters/06-type-classes/05-standard-classes.typ")[section on equality and ordering classes] describes how decidable propositions can be used with `if`. When `if` is used with a decidable proposition, a name can be provided. In the `then` branch, the name is bound to evidence that the proposition is true, and in the `else` branch, it is bound to evidence that the proposition is false. This comes in handy when checking whether a given `Nat` is positive:
+Checking whether a value of type `α` is in the subtype `{x : α // p x}` usually requires that the proposition `p x` be decidable. The #cross-link("/chapters/06-type-classes/05-standard-classes.typ")[section on equality and ordering classes] describes how decidable propositions can be used with `if`. When `if` is used with a decidable proposition, a name can be provided. In the `then` branch, the name is bound to evidence that the proposition is true, and in the `else` branch, it is bound to evidence that the proposition is false. This comes in handy when checking whether a given `Nat` is positive:
 
 ```lean
 def Nat.asFastPos? (n : Nat) : Option FastPos :=
@@ -270,7 +270,7 @@ def Validate.andThen (val : Validate ε α)
   | .ok x => next x
 ```
 
-While this function's type signature makes it suitable to be used as `bind` in a `Monad` instance, there are good reasons not to do so. They are described #link("/chapters/08-functors-applicative-functors-and-monads/03-applicative-laws.typ")[in the section that describes the `Applicative` contract].
+While this function's type signature makes it suitable to be used as `bind` in a `Monad` instance, there are good reasons not to do so. They are described #cross-link("/chapters/08-functors-applicative-functors-and-monads/03-applicative-laws.typ")[in the section that describes the `Applicative` contract].
 
 To check that the birth year is a number, a built-in function called `String.Slice.toNat? : String.Slice → Option Nat` is useful. It's most user-friendly to eliminate leading and trailing whitespace first using `String.trimAscii`:
 

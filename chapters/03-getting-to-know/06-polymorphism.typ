@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "1.6. Polymorphism")
 
 #metadata(none) <polymorphism>
@@ -557,7 +557,7 @@ def sameLength (xs : List α) (ys : List β) : Bool :=
     | _ => false
 ```
 
-#link("/chapters/03-getting-to-know/08-getting-to-know-conveniences.typ")[Simultaneous matching], described in the next section, is another way to solve the problem that is often more elegant.
+#cross-link("/chapters/03-getting-to-know/08-getting-to-know-conveniences.typ")[Simultaneous matching], described in the next section, is another way to solve the problem that is often more elegant.
 
 Forgetting an argument to an inductive type can also yield a confusing message. For example, when the argument `α` is not passed to `MyType` in `ctor`'s type:
 

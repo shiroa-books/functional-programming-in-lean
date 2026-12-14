@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "3.5. Standard Classes")
 
 #metadata(none) <standard-classes>
@@ -258,7 +258,7 @@ instance [Hashable α] : Hashable (BinTree α) where
 
 == Deriving Standard Classes <deriving-standard-classes>
 
-Instance of classes like `BEq` and `Hashable` are often quite tedious to implement by hand. Lean includes a feature called _instance deriving_ that allows the compiler to automatically construct well-behaved instances of many type classes. In fact, the `deriving Repr` phrase in the definition of `Firewood` in the #link("/chapters/03-getting-to-know/06-polymorphism.typ")[first section on polymorphism] is an example of instance deriving.
+Instance of classes like `BEq` and `Hashable` are often quite tedious to implement by hand. Lean includes a feature called _instance deriving_ that allows the compiler to automatically construct well-behaved instances of many type classes. In fact, the `deriving Repr` phrase in the definition of `Firewood` in the #cross-link("/chapters/03-getting-to-know/06-polymorphism.typ")[first section on polymorphism] is an example of instance deriving.
 
 Instances can be derived in two ways. The first can be used when defining a structure or inductive type. In this case, add `deriving` to the end of the type declaration followed by the names of the classes for which instances should be derived. For a type that is already defined, a standalone `deriving` command can be used. Write `deriving instance`` C1, C2, ... ``for`` T` to derive instances of `C1, C2, ...` for the type `T` after the fact.
 

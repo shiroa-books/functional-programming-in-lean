@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "6.4. More do Features")
 
 #metadata(none) <more-do-features>
@@ -115,7 +115,7 @@ def List.find? (p : α → Bool) : List α → Option α
       monadLift (find? p xs)
 ```
 
-Another situation in which early return is useful is command-line applications that terminate early if the arguments or input are incorrect. Many programs begin with a section that validates arguments and inputs before proceeding to the main body of the program. The following version of #link("/chapters/04-hello-world/01-running-a-program.typ")[the greeting program `hello-name`] checks that no command-line arguments were provided:
+Another situation in which early return is useful is command-line applications that terminate early if the arguments or input are incorrect. Many programs begin with a section that validates arguments and inputs before proceeding to the main body of the program. The following version of #cross-link("/chapters/04-hello-world/01-running-a-program.typ")[the greeting program `hello-name`] checks that no command-line arguments were provided:
 
 ```lean
 def main (argv : List String) : IO UInt32 := do
@@ -227,7 +227,7 @@ instance [Monad m] : ForM m (List α) α where
   forM := List.forM
 ```
 
-The #link("/chapters/09-monad-transformers/01-io-reader.typ")[function `doList` from `doug`] is `forM` for lists. `forM` can be used to make `countLetters` much shorter:
+The #cross-link("/chapters/09-monad-transformers/01-io-reader.typ")[function `doList` from `doug`] is `forM` for lists. `forM` can be used to make `countLetters` much shorter:
 
 ```lean
 def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=

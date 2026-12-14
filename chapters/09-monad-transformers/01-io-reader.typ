@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "6.1. Combining IO and Reader")
 
 #metadata(none) <io-reader>
@@ -115,7 +115,7 @@ partial def dirTree (cfg : Config) (path : System.FilePath) : IO Unit := do
       dirTree newConfig d.path
 ```
 
-The call to `toEntry` is a #link("/chapters/04-hello-world/05-hello-world-conveniences.typ")[nested action]—the parentheses are optional in positions where the arrow couldn't have any other meaning, such as `match`. When the filename doesn't correspond to an entry in the tree (e.g. because it is `..`), `dirTree` does nothing. When the filename points to an ordinary file, `dirTree` calls a helper to show it with the current configuration. When the filename points to a directory, it is shown with a helper, and then its contents are recursively shown in a new configuration in which the prefix has been extended to account for being in a new directory. The contents of the directory are sorted in order to make the output deterministic, compared according to `dirLT`.
+The call to `toEntry` is a #cross-link("/chapters/04-hello-world/05-hello-world-conveniences.typ")[nested action]—the parentheses are optional in positions where the arrow couldn't have any other meaning, such as `match`. When the filename doesn't correspond to an entry in the tree (e.g. because it is `..`), `dirTree` does nothing. When the filename points to an ordinary file, `dirTree` calls a helper to show it with the current configuration. When the filename points to a directory, it is shown with a helper, and then its contents are recursively shown in a new configuration in which the prefix has been extended to account for being in a new directory. The contents of the directory are sorted in order to make the output deterministic, compared according to `dirLT`.
 
 ```lean
 def dirLT (e1 : IO.FS.DirEntry) (e2 : IO.FS.DirEntry) : Bool :=
@@ -169,7 +169,7 @@ def doList [Applicative f] : List α → (α → f Unit) → f Unit
 
 While this implementation of `doug` works, manually passing the configuration around is verbose and error-prone. The type system will not catch it if the wrong configuration is passed downwards, for instance. A reader effect ensures that the same configuration is passed to all recursive calls, unless it is manually overridden, and it helps make the code less verbose.
 
-To create a version of `IO` that is also a reader of `Config`, first define the type and its `Monad` instance, following the recipe from #link("/chapters/07-monads/03-monads-arithmetic-example.typ")[the evaluator example]:
+To create a version of `IO` that is also a reader of `Config`, first define the type and its `Monad` instance, following the recipe from #cross-link("/chapters/07-monads/03-monads-arithmetic-example.typ")[the evaluator example]:
 
 ```lean
 def ConfigIO (α : Type) : Type :=
@@ -200,7 +200,7 @@ def currentConfig : ConfigIO Config :=
   fun cfg => pure cfg
 ```
 
-This is just like `read` from #link("/chapters/07-monads/03-monads-arithmetic-example.typ")[the evaluator example], except it uses `IO`'s `pure` to return its value rather than doing so directly. Because entering a directory modifies the current configuration for the scope of a recursive call, it will be necessary to have a way to override a configuration:
+This is just like `read` from #cross-link("/chapters/07-monads/03-monads-arithmetic-example.typ")[the evaluator example], except it uses `IO`'s `pure` to return its value rather than doing so directly. Because entering a directory modifies the current configuration for the scope of a recursive call, it will be necessary to have a way to override a configuration:
 
 ```lean
 def locally (change : Config → Config) (action : ConfigIO α) : ConfigIO α :=
@@ -214,7 +214,7 @@ def runIO (action : IO α) : ConfigIO α :=
   fun _ => action
 ```
 
-With these components, `showFileName` and `showDirName` can be updated to take their configuration arguments implicitly through the `ConfigIO` monad. They use #link("/chapters/04-hello-world/05-hello-world-conveniences.typ")[nested actions] to retrieve the configuration, and `runIO` to actually execute the call to `IO.println`:
+With these components, `showFileName` and `showDirName` can be updated to take their configuration arguments implicitly through the `ConfigIO` monad. They use #cross-link("/chapters/04-hello-world/05-hello-world-conveniences.typ")[nested actions] to retrieve the configuration, and `runIO` to actually execute the call to `IO.println`:
 
 ```lean
 def showFileName (file : String) : ConfigIO Unit := do

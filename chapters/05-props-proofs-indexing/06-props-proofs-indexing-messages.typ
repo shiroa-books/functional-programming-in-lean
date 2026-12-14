@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "Messages You May Meet")
 
 #metadata(none) <props-proofs-indexing-messages>
@@ -48,7 +48,7 @@ Hint: Additional diagnostic information may be available using the `set_option d
 ```
 ]
 
-Defining `OnePlusOneIsTwo` with #link("/chapters/03-getting-to-know/03-functions-and-definitions.typ")[`abbrev` fixes the problem] by marking the definition for unfolding.
+Defining `OnePlusOneIsTwo` with #cross-link("/chapters/03-getting-to-know/03-functions-and-definitions.typ")[`abbrev` fixes the problem] by marking the definition for unfolding.
 
 In addition to the error that occurs when Lean is unable to find compile-time evidence that an indexing operation is safe, polymorphic functions that use unsafe indexing may produce the following message:
 

@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "3.1. Positive Numbers")
 
 #metadata(none) <positive-numbers>
@@ -156,7 +156,7 @@ These errors mean that Lean was unable to find an instance for a given type clas
 
 Lean's built-in addition operator is syntactic sugar for a type class called `HAdd`, which flexibly allows the arguments to addition to have different types. `HAdd` is short for _heterogeneous addition_. For example, an `HAdd` instance can be written to allow a `Nat` to be added to a `Float`, resulting in a new `Float`. When a programmer writes `x + y`, it is interpreted as meaning `HAdd.hAdd x y`.
 
-While an understanding of the full generality of `HAdd` relies on features that are discussed in #link("/chapters/06-type-classes/03-out-params.typ")[another section in this chapter], there is a simpler type class called `Add` that does not allow the types of the arguments to be mixed. The Lean libraries are set up so that an instance of `Add` will be found when searching for an instance of `HAdd` in which both arguments have the same type.
+While an understanding of the full generality of `HAdd` relies on features that are discussed in #cross-link("/chapters/06-type-classes/03-out-params.typ")[another section in this chapter], there is a simpler type class called `Add` that does not allow the types of the arguments to be mixed. The Lean libraries are set up so that an instance of `Add` will be found when searching for an instance of `HAdd` in which both arguments have the same type.
 
 Defining an instance of `Add Pos` allows `Pos` values to use ordinary addition syntax:
 
@@ -171,7 +171,7 @@ def fourteen : Pos := seven + seven
 
 == Conversion to Strings <conversion-to-strings>
 
-Another useful built-in class is called `ToString`. Instances of `ToString` provide a standard way of converting values from a given type into strings. For example, a `ToString` instance is used when a value occurs in an interpolated string, and it determines how the `IO.println` function used at the #link("/chapters/04-hello-world/01-running-a-program.typ")[beginning of the description of `IO`] will display a value.
+Another useful built-in class is called `ToString`. Instances of `ToString` provide a standard way of converting values from a given type into strings. For example, a `ToString` instance is used when a value occurs in an interpolated string, and it determines how the `IO.println` function used at the #cross-link("/chapters/04-hello-world/01-running-a-program.typ")[beginning of the description of `IO`] will display a value.
 
 For example, one way to convert a `Pos` into a `String` is to reveal its inner structure. The function `posToString` takes a `Bool` that determines whether to parenthesize uses of `Pos.succ`, which should be `true` in the initial call to the function and `false` in all recursive calls.
 
@@ -421,7 +421,7 @@ Define instances of `Add`, `Mul`, `ToString`, and `OfNat` that allow this versio
 
 === Even Numbers <even-numbers-ex>
 
-Define a datatype that represents only even numbers. Define instances of `Add`, `Mul`, and `ToString` that allow it to be used conveniently. `OfNat` requires a feature that is introduced in #link("/chapters/06-type-classes/02-tc-polymorphism.typ")[the next section].
+Define a datatype that represents only even numbers. Define instances of `Add`, `Mul`, and `ToString` that allow it to be used conveniently. `OfNat` requires a feature that is introduced in #cross-link("/chapters/06-type-classes/02-tc-polymorphism.typ")[the next section].
 
 === HTTP Requests <http-request-ex>
 

@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "3.6. Coercions")
 
 #metadata(none) <coercions>
@@ -9,7 +9,7 @@ In Lean, both purposes are served by a mechanism called _coercions_. When Lean e
 
 == Strings and Paths <string-path-coercion>
 
-In the #link("/chapters/04-hello-world/04-example-cat.typ")[source code to `feline`], a `String` is converted to a `FilePath` using the anonymous constructor syntax. In fact, this was not necessary: Lean defines a coercion from `String` to `FilePath`, so a string can be used in a position where a path is expected. Even though the function `IO.FS.readFile` has type `System.FilePath → IO String`, the following code is accepted by Lean:
+In the #cross-link("/chapters/04-hello-world/04-example-cat.typ")[source code to `feline`], a `String` is converted to a `FilePath` using the anonymous constructor syntax. In fact, this was not necessary: Lean defines a coercion from `String` to `FilePath`, so a string can be used in a position where a path is expected. Even though the function `IO.FS.readFile` has type `System.FilePath → IO String`, the following code is accepted by Lean:
 
 ```lean
 def fileDumper : IO Unit := do
@@ -267,7 +267,7 @@ def foldMap (M : Monoid) (f : α → M) (xs : List α) : M :=
   go M.neutral xs
 ```
 
-Another useful example of `CoeSort` is used to bridge the gap between `Bool` and `Prop`. As discussed in #link("/chapters/06-type-classes/05-standard-classes.typ")[the section on ordering and equality], Lean's `if` expression expects the condition to be a decidable proposition rather than a `Bool`. Programs typically need to be able to branch based on Boolean values, however. Rather than have two kinds of `if` expression, the Lean standard library defines a coercion from `Bool` to the proposition that the `Bool` in question is equal to `true`:
+Another useful example of `CoeSort` is used to bridge the gap between `Bool` and `Prop`. As discussed in #cross-link("/chapters/06-type-classes/05-standard-classes.typ")[the section on ordering and equality], Lean's `if` expression expects the condition to be a decidable proposition rather than a `Bool`. Programs typically need to be able to branch based on Boolean values, however. Rather than have two kinds of `if` expression, the Lean standard library defines a coercion from `Bool` to the proposition that the `Bool` in question is equal to `true`:
 
 ```lean
 instance : CoeSort Bool Prop where

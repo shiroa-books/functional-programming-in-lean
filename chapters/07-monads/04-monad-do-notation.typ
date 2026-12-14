@@ -1,11 +1,11 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "4.4. do -Notation for Monads")
 
 #metadata(none) <monad-do-notation>
 
 While APIs based on monads are very powerful, the explicit use of `>>=` with anonymous functions is still somewhat noisy. Just as infix operators are used instead of explicit calls to `HAdd.hAdd`, Lean provides a syntax for monads called _`do`-notation_ that can make programs that use monads easier to read and write. This is the very same `do`-notation that is used to write programs in `IO`, and `IO` is also a monad.
 
-In #link("/chapters/04-hello-world.typ")[Hello, World!], the `do` syntax is used to combine `IO` actions, but the meaning of these programs is explained directly. Understanding how to program with monads means that `do` can now be explained in terms of how it translates into uses of the underlying monad operators.
+In #cross-link("/chapters/04-hello-world.typ")[Hello, World!], the `do` syntax is used to combine `IO` actions, but the meaning of these programs is explained directly. Understanding how to program with monads means that `do` can now be explained in terms of how it translates into uses of the underlying monad operators.
 
 The first translation of `do` is used when the only statement in the `do` is a single expression `E`. In this case, the `do` is removed, so
 

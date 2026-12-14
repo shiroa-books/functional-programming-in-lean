@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "1.8. Additional Conveniences")
 
 #metadata(none) <getting-to-know-conveniences>
@@ -196,7 +196,7 @@ Invalid match expression: This pattern contains metavariables:
 ```
 ]
 
-This is because `match` needs to know the type of the value being inspected, but that type was not available. A “metavariable” is an unknown part of a program, written `?m.XYZ` in error messages—they are described in the #link("/chapters/03-getting-to-know/06-polymorphism.typ")[section on Polymorphism]. In this program, the type annotation on the argument is required.
+This is because `match` needs to know the type of the value being inspected, but that type was not available. A “metavariable” is an unknown part of a program, written `?m.XYZ` in error messages—they are described in the #cross-link("/chapters/03-getting-to-know/06-polymorphism.typ")[section on Polymorphism]. In this program, the type annotation on the argument is required.
 
 Even some very simple programs require type annotations. For instance, the identity function just returns whatever argument it is passed. With argument and type annotations, it looks like this:
 
@@ -285,7 +285,7 @@ def sameLength (xs : List α) (ys : List β) : Bool :=
 
 == Natural Number Patterns <natural-number-patterns>
 
-In the section on #link("/chapters/03-getting-to-know/05-datatypes-and-patterns.typ")[datatypes and patterns], `even` was defined like this:
+In the section on #cross-link("/chapters/03-getting-to-know/05-datatypes-and-patterns.typ")[datatypes and patterns], `even` was defined like this:
 
 ```lean
 def even (n : Nat) : Bool :=
@@ -545,7 +545,7 @@ This is very much like the pattern-matching `let` syntax. The difference is that
 
 == Positional Structure Arguments <positional-structure-arguments>
 
-The #link("/chapters/03-getting-to-know/04-structures.typ")[section on structures] presents two ways of constructing structures:
+The #cross-link("/chapters/03-getting-to-know/04-structures.typ")[section on structures] presents two ways of constructing structures:
 
 + The constructor can be called directly, as in `Point.mk 1 2`.
 + Brace notation can be used, as in `{ x := 1, y := 2 }`.
@@ -601,4 +601,4 @@ Hint: Type class instance resolution failures can be inspected with the `set_opt
 ```
 ]
 
-This is because there is no standard way to convert functions into strings. Just as the compiler maintains a table that describes how to display the result of evaluating expressions of various types, it maintains a table that describes how to convert values of various types into strings. The message `failed to synthesize instance` means that the Lean compiler didn't find an entry in this table for the given type. The chapter on #link("/chapters/06-type-classes.typ")[type classes] describes this mechanism in more detail, including the means of adding new entries to the table.
+This is because there is no standard way to convert functions into strings. Just as the compiler maintains a table that describes how to display the result of evaluating expressions of various types, it maintains a table that describes how to convert values of various types into strings. The message `failed to synthesize instance` means that the Lean compiler didn't find an entry in this table for the given type. The chapter on #cross-link("/chapters/06-type-classes.typ")[type classes] describes this mechanism in more detail, including the means of adding new entries to the table.

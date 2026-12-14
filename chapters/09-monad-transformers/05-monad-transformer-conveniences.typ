@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "6.5. Additional Conveniences")
 
 #metadata(none) <monad-transformer-conveniences>
@@ -70,7 +70,7 @@ def spam : IO Unit := do
 
 A `repeat` loop supports `break` and `continue`, just like `for` loops.
 
-The `dump` function from the #link("/chapters/04-hello-world/04-example-cat.typ")[implementation of `feline`] uses a recursive function to run forever:
+The `dump` function from the #cross-link("/chapters/04-hello-world/04-example-cat.typ")[implementation of `feline`] uses a recursive function to run forever:
 
 ```lean
 partial def dump (stream : IO.FS.Stream) : IO Unit := do

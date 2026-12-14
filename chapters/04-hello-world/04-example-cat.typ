@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "2.4. Worked Example:  cat")
 
 #metadata(none) <example-cat>
@@ -83,7 +83,7 @@ The control flow in `dump` is essentially a `while` loop. When `dump` is called,
 
 When an `if` expression occurs as a statement in a `do`, as in `dump`, each branch of the `if` is implicitly provided with a `do`. In other words, the sequence of steps following the `else` are treated as a sequence of `IO` actions to be executed, just as if they had a `do` at the beginning. Names introduced with `let` in the branches of the `if` are visible only in their own branches, and are not in scope outside of the `if`.
 
-There is no danger of running out of stack space while calling `dump` because the recursive call happens as the very last step in the function, and its result is returned directly rather than being manipulated or computed with. This kind of recursion is called _tail recursion_, and it is described in more detail #link("/chapters/12-programming-proving-and-performance/01-tail-recursion.typ")[later in this book]. Because the compiled code does not need to retain any state, the Lean compiler can compile the recursive call to a jump.
+There is no danger of running out of stack space while calling `dump` because the recursive call happens as the very last step in the function, and its result is returned directly rather than being manipulated or computed with. This kind of recursion is called _tail recursion_, and it is described in more detail #cross-link("/chapters/12-programming-proving-and-performance/01-tail-recursion.typ")[later in this book]. Because the compiled code does not need to retain any state, the Lean compiler can compile the recursive call to a jump.
 
 If `feline` only redirected standard input to standard output, then `dump` would be sufficient. However, it also needs to be able to open files that are provided as command-line arguments and emit their contents. When its argument is the name of a file that exists, `fileStream` returns a stream that reads the file's contents. When the argument is not a file, `fileStream` emits an error and returns `none`.
 

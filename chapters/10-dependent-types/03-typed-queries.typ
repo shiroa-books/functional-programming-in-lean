@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "7.3. Worked Example: Typed Queries")
 
 #metadata(none) <typed-queries>
@@ -111,7 +111,7 @@ abbrev Row : Schema → Type
   | col1 :: col2 :: cols => col1.contains.asType × Row (col2::cols)
 ```
 
-As described in #link("/chapters/03-getting-to-know/06-polymorphism.typ")[the initial section on product types], Lean's product type and tuples are right-associative. This means that nested pairs are equivalent to ordinary flat tuples.
+As described in #cross-link("/chapters/03-getting-to-know/06-polymorphism.typ")[the initial section on product types], Lean's product type and tuples are right-associative. This means that nested pairs are equivalent to ordinary flat tuples.
 
 A table is a list of rows that share a schema:
 
@@ -271,7 +271,7 @@ example : Subschema travelDiary peak :=
       (.cons (.there (.there (.there .here))) .nil))
 ```
 
-However, code like this is difficult to read and difficult to maintain. One way to improve it is to instruct Lean to write the `Subschema` and `HasCol` constructors automatically. This can be done using the tactic feature that was introduced in #link("/chapters/05-props-proofs-indexing.typ")[the Interlude on propositions and proofs]. That interlude uses `by decide` and `by simp` to provide evidence of various propositions.
+However, code like this is difficult to read and difficult to maintain. One way to improve it is to instruct Lean to write the `Subschema` and `HasCol` constructors automatically. This can be done using the tactic feature that was introduced in #cross-link("/chapters/05-props-proofs-indexing.typ")[the Interlude on propositions and proofs]. That interlude uses `by decide` and `by simp` to provide evidence of various propositions.
 
 In this context, two tactics are useful:
 

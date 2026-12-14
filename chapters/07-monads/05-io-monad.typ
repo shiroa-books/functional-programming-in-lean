@@ -1,9 +1,9 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "4.5. The IO Monad")
 
 #metadata(none) <io-monad>
 
-`IO` as a monad can be understood from two perspectives, which were described in the section on #link("/chapters/04-hello-world/01-running-a-program.typ")[running programs]. Each can help to understand the meanings of `pure` and `bind` for `IO`.
+`IO` as a monad can be understood from two perspectives, which were described in the section on #cross-link("/chapters/04-hello-world/01-running-a-program.typ")[running programs]. Each can help to understand the meanings of `pure` and `bind` for `IO`.
 
 From the first perspective, an `IO` action is an instruction to Lean's run-time system. For example, the instruction might be “read a string from this file descriptor, then re-invoke the pure Lean code with the string”. This perspective is an _exterior_ one, viewing the program from the perspective of the operating system. In this case, `pure` is an `IO` action that does not request any effects from the RTS, and `bind` instructs the RTS to first carry out one potentially-effectful operation and then invoke the rest of the program with the resulting value.
 

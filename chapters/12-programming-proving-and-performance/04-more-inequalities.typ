@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "8.4. More Inequalities")
 
 #metadata(none) <more-inequalities>
@@ -812,7 +812,7 @@ The function can be tested on examples:
 
 == Division as Iterated Subtraction <division-as-iterated-subtraction>
 
-Just as multiplication is iterated addition and exponentiation is iterated multiplication, division can be understood as iterated subtraction. The #link("/chapters/03-getting-to-know/05-datatypes-and-patterns.typ")[very first description of recursive functions in this book] presents a version of division that terminates when the divisor is not zero, but that Lean does not accept. Proving that division terminates requires the use of a fact about inequalities.
+Just as multiplication is iterated addition and exponentiation is iterated multiplication, division can be understood as iterated subtraction. The #cross-link("/chapters/03-getting-to-know/05-datatypes-and-patterns.typ")[very first description of recursive functions in this book] presents a version of division that terminates when the divisor is not zero, but that Lean does not accept. Proving that division terminates requires the use of a fact about inequalities.
 
 Lean cannot prove that this definition of division terminates:
 

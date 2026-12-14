@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "8.7. Special Types")
 
 #metadata(none) <runtime-special-types>
@@ -54,6 +54,6 @@ The following types have special representations:
 
 == Exercise <runtime-special-types-exercise>
 
-The #link("/chapters/06-type-classes/01-positive-numbers.typ")[definition of `Pos`] does not take advantage of Lean's compilation of `Nat` to an efficient type. At run time, it is essentially a linked list. Alternatively, a subtype can be defined that allows Lean's fast `Nat` type to be used internally, as described #link("/chapters/08-functors-applicative-functors-and-monads/02-applicative.typ")[in the initial section on subtypes]. At run time, the proof will be erased. Because the resulting structure has only a single data field, it is represented as that field, which means that this new representation of `Pos` is identical to that of `Nat`.
+The #cross-link("/chapters/06-type-classes/01-positive-numbers.typ")[definition of `Pos`] does not take advantage of Lean's compilation of `Nat` to an efficient type. At run time, it is essentially a linked list. Alternatively, a subtype can be defined that allows Lean's fast `Nat` type to be used internally, as described #cross-link("/chapters/08-functors-applicative-functors-and-monads/02-applicative.typ")[in the initial section on subtypes]. At run time, the proof will be erased. Because the resulting structure has only a single data field, it is represented as that field, which means that this new representation of `Pos` is identical to that of `Nat`.
 
 After proving the theorem `∀ {n k : Nat}, n ≠ 0 → k ≠ 0 → n + k ≠ 0`, define instances of `ToString`, and `Add` for this new representation of `Pos`. Then, define an instance of `Mul`, proving any necessary theorems along the way.

@@ -1,4 +1,4 @@
-#import "/book.typ": book-page, lean-output, example-file, callout
+#import "/book.typ": book-page, cross-link, lean-output, example-file, callout
 #show: book-page.with(title: "5.4. Alternatives")
 
 #metadata(none) <alternative>
@@ -210,7 +210,7 @@ Validate.errors
 
 == The `Alternative` Class <alternative>
 
-Many types support a notion of failure and recovery. The `Many` monad from the section on #link("/chapters/07-monads/03-monads-arithmetic-example.typ")[evaluating arithmetic expressions in a variety of monads] is one such type, as is `Option`. Both support failure without providing a reason (unlike, say, `Except` and `Validate`, which require some indication of what went wrong).
+Many types support a notion of failure and recovery. The `Many` monad from the section on #cross-link("/chapters/07-monads/03-monads-arithmetic-example.typ")[evaluating arithmetic expressions in a variety of monads] is one such type, as is `Option`. Both support failure without providing a reason (unlike, say, `Except` and `Validate`, which require some indication of what went wrong).
 
 The `Alternative` class describes applicative functors that have additional operators for failure and recovery:
 
